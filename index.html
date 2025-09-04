@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for My Sweet Rania 💕</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffebee; /* Soft pink background */
+            color: #d81b60; /* Deep pink text */
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 600px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(216, 27, 96, 0.2);
+            position: relative;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        input {
+            padding: 10px;
+            font-size: 1em;
+            border: 2px solid #f48fb1;
+            border-radius: 10px;
+            margin: 10px 0;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            background-color: #f06292;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #ec407a;
+        }
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: #e91e63;
+            animation: float 5s linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        #fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            display: none;
+        }
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+        }
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(20); opacity: 0; }
+        }
+        .banned {
+            font-size: 2em;
+            color: #b71c1c;
+        }
+        .hidden {
+            display: none;
+        }
+        #audioEmbed {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+        #audioEmbed iframe {
+            width: 300px;
+            height: 80px;
+            border: none;
+        }
+        .play-prompt {
+            font-size: 1.5em;
+            color: #e91e63;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div id="audioEmbed">
+        <p class="play-prompt">Play me <3</p>
+        <iframe src="https://drive.google.com/file/d/1UDJiN0CSDg4hiyCKDkb6DkdHfkgaDo5I/preview" width="300" height="80" allow="autoplay"></iframe>
+    </div>
+    <div class="container" id="welcome">
+        <h1>Hey My Sweet Rania 💖</h1>
+        <p>Enter your Birthday to verify it's really you... yk WHO KNOWS??? 🥰</p>
+        <input type="text" id="birthday" placeholder="dd/mm/yyyy">
+        <button onclick="checkBirthday()">Submit</button>
+        <p id="error" class="hidden"></p>
+    </div>
+    <div class="container hidden" id="welcomeBabygirl">
+        <h1>WELCOME BABYGIRL 💕</h1>
+        <p>Do you wish to proceed?</p>
+        <button onclick="proceedYes()">YES 😍</button>
+        <button onclick="proceedNo()">NO 😔</button>
+        <p id="welcomeError" class="hidden"></p>
+    </div>
+    <div class="container hidden" id="askSomething">
+        <h1>MMMMM SOOOO can I ask you something???? 💖</h1>
+        <button onclick="askYes()">YES 😍</button>
+        <button onclick="askNo()">NO 😔</button>
+        <p id="askError" class="hidden"></p>
+    </div>
+    <div class="container hidden" id="proposal">
+        <h1>Will you be my Girlfriend?? 💕💕</h1>
+        <button onclick="sayYes()">YES 😍</button>
+        <button onclick="sayNo()">NO 😔</button>
+    </div>
+    <div class="container hidden" id="congrats">
+        <h1>CONGRATULATIONS FOR GETTING BACK TOGETHER! THIS ONE IS THE ONE, I PROMISE! I LOVE YOUUU 💖💖💖</h1>
+    </div>
+    <div class="container hidden" id="banned">
+        <h1 class="banned">OKAY THAT'S IT, NO SURPRISE FOR YOU! YOU HAVE BEEN BANNED 😤</h1>
+    </div>
+    <div class="container hidden" id="sure">
+        <h1>ARE YOU SURE? 🥺</h1>
+        <button onclick="sayNoAgain(1)">NO (meaning yes, I am sure I don't want to)</button>
+        <button onclick="sayYes()">Wait, YES! 😍</button>
+    </div>
+    <div class="container hidden" id="sure-sure">
+        <h1>ARE YOU SURE SURE? 😢</h1>
+        <button onclick="sayNoAgain(2)">NO (meaning yes, I am sure)</button>
+        <button onclick="sayYes()">Wait, YES! 😍</button>
+    </div>
+    <canvas id="fireworks"></canvas>
+    <audio id="fireworkSound" src="https://www.soundjay.com/buttons/fireworks-1.mp3"></audio> <!-- Free sound effect -->
+
+    <script>
+        const correctBD = '23/04/2002';
+        let attempts = 0;
+        let noAttempts = 0;
+
+        function checkBirthday() {
+            const input = document.getElementById('birthday').value.trim();
+            if (input === correctBD) {
+                document.getElementById('welcome').classList.add('hidden');
+                document.getElementById('welcomeBabygirl').classList.remove('hidden');
+                generateHearts();
+            } else {
+                attempts++;
+                const error = document.getElementById('error');
+                error.classList.remove('hidden');
+                if (attempts === 1) {
+                    error.textContent = 'Oups WRONG! YOU DONT EVEN KNOW YOUR BD??? 😅';
+                } else if (attempts === 2) {
+                    error.textContent = 'CMON YOU GOTTA BE KIDDING! YOU GOT ONE LAST TRY 😂';
+                } else {
+                    document.getElementById('welcome').classList.add('hidden');
+                    document.getElementById('banned').classList.remove('hidden');
+                }
+            }
+        }
+
+        function proceedYes() {
+            document.getElementById('welcomeBabygirl').classList.add('hidden');
+            document.getElementById('askSomething').classList.remove('hidden');
+            document.getElementById('welcomeError').classList.add('hidden');
+        }
+
+        function proceedNo() {
+            const error = document.getElementById('welcomeError');
+            error.classList.remove('hidden');
+            error.textContent = 'CMON CLICK YES YOU DOOKIE 💩';
+            // Keep welcomeBabygirl visible
+            document.getElementById('welcomeBabygirl').classList.remove('hidden');
+        }
+
+        function askYes() {
+            document.getElementById('askSomething').classList.add('hidden');
+            document.getElementById('proposal').classList.remove('hidden');
+            document.getElementById('askError').classList.add('hidden');
+        }
+
+        function askNo() {
+            const error = document.getElementById('askError');
+            error.classList.remove('hidden');
+            error.textContent = 'OH SO YOU HATE ME? GREAT IMMA KMS 💀';
+            // Keep askSomething visible
+            document.getElementById('askSomething').classList.remove('hidden');
+        }
+
+        function sayYes() {
+            document.getElementById('proposal').classList.add('hidden');
+            document.getElementById('sure').classList.add('hidden');
+            document.getElementById('sure-sure').classList.add('hidden');
+            document.getElementById('congrats').classList.remove('hidden');
+            startFireworks();
+            playSound();
+        }
+
+        function sayNo() {
+            document.getElementById('proposal').classList.add('hidden');
+            document.getElementById('sure').classList.remove('hidden');
+        }
+
+        function sayNoAgain(level) {
+            noAttempts++;
+            if (level === 1) {
+                document.getElementById('sure').classList.add('hidden');
+                document.getElementById('sure-sure').classList.remove('hidden');
+            } else if (level === 2) {
+                document.getElementById('sure-sure').classList.add('hidden');
+                document.getElementById('banned').classList.remove('hidden');
+            }
+        }
+
+        function generateHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        function startFireworks() {
+            const canvas = document.getElementById('fireworks');
+            canvas.style.display = 'block';
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            function createFirework() {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const colors = ['#ff4081', '#f50057', '#c51162', '#aa00ff', '#d500f9'];
+
+                for (let i = 0; i < 50; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('firework');
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(particle);
+                    setTimeout(() => particle.remove(), 2000);
+                }
+            }
+
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createFirework, i * 500);
+            }
+        }
+
+        function playSound() {
+            const audio = document.getElementById('fireworkSound');
+            audio.play().catch(() => console.log('Sound playback failed'));
+        }
+    </script>
+</body>
+</html>
